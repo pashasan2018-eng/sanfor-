@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANFOUR RESTO | مطعم صنفور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+ --blue:#359ee3;
+ --baby:#b8e2fc;
+ --baby-soft:#dff2fe;
+ --dark:#16639b;
+ --light:#e8f4fc;
+ --pale:#f5fbff;
+ --text:#0c3b5e;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Cairo,sans-serif;color:var(--text);
+ background:
+  radial-gradient(circle at 12% 15%, rgba(184, 226, 252, 0.85), transparent 42%),
+  radial-gradient(circle at 88% 20%, rgba(53, 158, 227, 0.22), transparent 45%),
+  radial-gradient(circle at 50% 88%, rgba(184, 226, 252, 0.7), transparent 50%),
+  linear-gradient(180deg, #dff2fe 0%, #f4faff 55%, #d6eefa 100%);
+ min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.page{min-height:100vh;padding:25px 15px}
+.container{max-width:1150px;margin:auto}
+.panel{
+ background:rgba(255, 255, 255, 0.78);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid rgba(255, 255, 255, 0.85);
+ border-radius:25px;padding:22px;
+ box-shadow:0 10px 30px rgba(53, 158, 227, 0.14);
+}
+button,.btn{
+ border:0;border-radius:15px;padding:12px 20px;
+ background:var(--blue);color:white;font-weight:900;
+ transition:.22s;
+}
+button:hover,.btn:hover{background:var(--dark);transform:translateY(-2px)}
+button:active{transform:scale(.95)}
+.secondary{background:rgba(214, 238, 250, 0.9);color:var(--dark)}
+.secondary:hover{background:#bfe5fb;color:var(--dark)}
+.logo{width:100px;height:100px;object-fit:contain;border-radius:50%}
+.brand{font-family:Fredoka,Cairo,sans-serif;letter-spacing:2px;color:var(--blue)}
+.welcome{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;
+}
+.welcome .panel{max-width:650px;width:100%;padding:40px 25px}
+.welcome h1{font-size:clamp(27px,5vw,45px);font-weight:900}
+.welcome p{font-size:20px;color:var(--blue);font-weight:800}
+.big-btn{width:100%;max-width:380px;padding:19px;font-size:23px;border-radius:50px}
+
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;margin-bottom:25px;
+}
+.topbar h2{margin:0}
+
+.mode-stage{
+ position:relative;
+ display:grid;
+ grid-template-columns:1fr auto 1fr;
+ align-items:center;
+ gap:22px;
+}
+.center-logo-wrap{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:2;
+}
+.center-logo-ring{
+ width:126px;height:126px;
+ border-radius:50%;
+ padding:6px;
+ background:linear-gradient(135deg, #ffffff, var(--baby), var(--blue));
+ box-shadow:0 12px 30px rgba(53, 158, 227, 0.32), 0 0 0 6px rgba(184, 226, 252, 0.45);
+ display:flex;align-items:center;justify-content:center;
+}
+.center-logo-ring img{
+ width:100%;height:100%;
+ object-fit:cover;
+ border-radius:50%;
+ background:#fff;
+ border:3px solid #fff;
+}
+
+.mode-grid{display:contents}
+.mode-card{
+ position:relative;
+ overflow:visible;
+ background:rgba(255, 255, 255, 0.78);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:2px solid rgba(184, 226, 252, 0.95);
+ border-radius:28px;
+ padding:35px 18px;
+ text-align:center;
+ cursor:pointer;
+ box-shadow:0 10px 28px rgba(53, 158, 227, 0.16);
+ transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.mode-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 14px 34px rgba(53, 158, 227, 0.25);
+}
+.mode-img-wrap{
+ position:relative;
+ width:136px;height:136px;
+ margin:0 auto 14px;
+ border-radius:50%;
+ overflow:hidden;
+ border:4px solid var(--baby);
+ box-shadow:0 8px 22px rgba(53, 158, 227, 0.24);
+ z-index:2;
+ transition:transform .38s cubic-bezier(.22, 1.35, .36, 1), border-color .3s ease, box-shadow .3s ease;
+}
+.mode-card img{
+ width:100%;height:100%;
+ object-fit:cover;
+ border-radius:50%;
+ transform:scale(1);
+ transition:transform .52s cubic-bezier(.18, 1.25, .32, 1), filter .35s ease, opacity .25s ease;
+}
+.mode-card img.img-swap{
+ opacity:0;
+ transform:scale(1.52);
+}
+.baby-blur-overlay{
+ position:absolute;
+ inset:0;
+ border-radius:50%;
+ background:radial-gradient(circle, rgba(184, 226, 252, 0.28) 15%, rgba(53, 158, 227, 0.46) 100%);
+ backdrop-filter:blur(6px);
+ -webkit-backdrop-filter:blur(6px);
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .28s ease;
+}
+.pop-ring,
+.pop-ring-outer{
+ position:absolute;
+ top:35px;
+ left:50%;
+ width:136px;height:136px;
+ margin-left:-68px;
+ border-radius:50%;
+ pointer-events:none;
+ opacity:0;
+ z-index:1;
+}
+.pop-ring{
+ border:5px solid var(--blue);
+ background:rgba(184, 226, 252, 0.42);
+}
+.pop-ring-outer{
+ border:3px dashed var(--baby);
+ background:rgba(53, 158, 227, 0.14);
+}
+
+.mode-card.is-popping{
+ border-color:var(--blue);
+ box-shadow:0 0 36px rgba(53, 158, 227, 0.42);
+}
+.mode-card.is-popping .mode-img-wrap{
+ transform:scale(1.16);
+ border-color:var(--blue);
+ box-shadow:0 0 28px rgba(53, 158, 227, 0.55);
+}
+.mode-card.is-popping .mode-img-wrap img{
+ transform:scale(1.36);
+ filter:blur(1.2px) saturate(1.18);
+}
+.mode-card.is-popping .mode-img-wrap img.img-swap{
+ opacity:1;
+ filter:blur(0px) saturate(1.12);
+ transform:scale(1.12);
+}
+.mode-card.is-popping .baby-blur-overlay{
+ opacity:1;
+}
+.mode-card.is-popping.blur-cleared .baby-blur-overlay{
+ opacity:0;
+}
+.mode-card.is-popping .pop-ring{
+ animation:bluePopInner .62s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+.mode-card.is-popping .pop-ring-outer{
+ animation:bluePopOuter .72s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes bluePopInner{
+ 0%{
+  opacity:1;
+  transform:scale(0.95);
+  box-shadow:0 0 0 0 rgba(53, 158, 227, 0.75);
+ }
+ 60%{
+  opacity:0.85;
+  transform:scale(1.48);
+  box-shadow:0 0 30px 12px rgba(184, 226, 252, 0.95);
+ }
+ 100%{
+  opacity:0;
+  transform:scale(1.78);
+  box-shadow:0 0 42px 20px rgba(53, 158, 227, 0);
+ }
+}
+
+@keyframes bluePopOuter{
+ 0%{
+  opacity:0.9;
+  transform:scale(1);
+ }
+ 70%{
+  opacity:0.65;
+  transform:scale(1.72);
+ }
+ 100%{
+  opacity:0;
+  transform:scale(2.05);
+ }
+}
+
+.mode-card h2{font-size:26px;margin:8px 0 4px}
+.location{margin-top:25px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* MENU BABY BLUE THEME */
+.menu-shell{
+ position:relative;
+ min-height:100vh;
+ background:
+  radial-gradient(circle at 10% 10%, rgba(184, 226, 252, 0.9), transparent 45%),
+  radial-gradient(circle at 90% 25%, rgba(53, 158, 227, 0.25), transparent 45%),
+  radial-gradient(circle at 50% 95%, rgba(145, 209, 250, 0.65), transparent 55%),
+  linear-gradient(180deg, #cbe9fc 0%, #eef8ff 48%, #cdeafc 100%);
+}
+.menu-blur-orb{
+ position:fixed;
+ border-radius:50%;
+ filter:blur(55px);
+ pointer-events:none;
+ z-index:0;
+}
+.orb-1{
+ width:280px;height:280px;
+ top:90px;right:-60px;
+ background:rgba(155, 214, 252, 0.55);
+}
+.orb-2{
+ width:320px;height:320px;
+ bottom:40px;left:-80px;
+ background:rgba(53, 158, 227, 0.22);
+}
+
+header{
+ position:sticky;top:0;z-index:5;
+ background:rgba(232, 246, 255, 0.78);
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid rgba(255, 255, 255, 0.85);
+ padding:12px 15px;
+ box-shadow:0 5px 22px rgba(53, 158, 227, 0.14);
+}
+.header-inner{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-box{
+ width:100%;padding:14px 18px;border:1px solid rgba(53, 158, 227, 0.2);
+ border-radius:15px;background:rgba(236, 248, 255, 0.85);
+ backdrop-filter:blur(6px);outline:0;color:var(--text);
+}
+.search-box:focus{box-shadow:0 0 0 2px var(--blue);background:#fff}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.cat-btn{white-space:nowrap;background:rgba(213, 238, 255, 0.9);color:var(--dark)}
+.cat-btn.active{background:var(--blue);color:white}
+
+.menu-grid{
+ position:relative;z-index:1;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:24px 17px;margin-top:22px;
+}
+.item-wrapper{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ min-width:0;
+}
+.item-card{
+ position:relative;
+ width:100%;
+ background:rgba(255, 255, 255, 0.88);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+ border:2px solid rgba(184, 226, 252, 0.95);
+ border-radius:22px;padding:13px;
+ box-shadow:0 6px 22px rgba(53, 158, 227, 0.14);
+ transition:.22s;min-width:0;
+ display:flex;flex-direction:column;
+ flex:1;
+}
+.item-card:hover{box-shadow:0 10px 26px rgba(53, 158, 227, 0.22)}
+.item-img-box{
+ position:relative;
+ width:100%;height:155px;
+ border-radius:16px;overflow:hidden;
+ border:2px solid var(--baby);
+ background:var(--baby-soft);
+}
+.item-card img{width:100%;height:100%;object-fit:cover;display:block}
+.item-card h3{margin:10px 0 3px;font-size:17px}
+.item-card p{font-size:12px;color:#4c6f88;min-height:38px;margin:6px 0 10px;flex:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{color:var(--blue);font-weight:900;font-size:18px}
+
+/* زر More About المربع الصغير المدمج أزرق + أبيض */
+.more-about-btn{
+ padding:5px 10px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:.3px;
+ background:linear-gradient(135deg, #ffffff 0%, #eaf6ff 100%);
+ color:var(--dark);
+ border:2px solid var(--blue);
+ box-shadow:0 2px 6px rgba(53, 158, 227, 0.2), inset 0 0 0 1.5px #ffffff;
+ line-height:1.25;
+ transition:.18s ease;
+}
+.more-about-btn:hover{
+ background:linear-gradient(135deg, var(--blue) 0%, var(--dark) 100%);
+ color:#ffffff;
+ border-color:#ffffff;
+ box-shadow:0 4px 10px rgba(22, 99, 155, 0.32), 0 0 0 1.5px var(--blue);
+ transform:translateY(-1px);
+}
+.more-about-btn:active{
+ transform:scale(0.95);
+}
+
+/* زر الإضافة تحت الإطار من تحت */
+.bottom-add-btn{
+ margin-top:-12px;
+ width:40px;height:40px;
+ padding:0;
+ border-radius:50%;
+ background:var(--blue);
+ color:#fff;
+ border:3px solid #fff;
+ box-shadow:0 6px 16px rgba(22, 99, 155, 0.3), 0 0 0 3px var(--baby);
+ display:flex;align-items:center;justify-content:center;
+ font-size:23px;line-height:1;font-weight:900;
+ z-index:3;
+ transition:transform .2s cubic-bezier(.22, 1.4, .36, 1), background .2s ease, box-shadow .2s ease;
+}
+.bottom-add-btn:hover{
+ background:var(--dark);
+ transform:translateY(-2px) scale(1.1);
+ box-shadow:0 8px 20px rgba(22, 99, 155, 0.38), 0 0 0 4px var(--baby);
+}
+.bottom-add-btn:active{
+ transform:scale(0.9);
+}
+
+.modal{
+ position:fixed;inset:0;background:rgba(9, 44, 71, 0.5);
+ backdrop-filter:blur(5px);
+ z-index:20;display:flex;align-items:center;justify-content:center;padding:12px;
+}
+.modal-content{
+ background:rgba(255, 255, 255, 0.96);
+ backdrop-filter:blur(14px);
+ border:2px solid var(--blue);
+ border-radius:25px;padding:23px;
+ width:100%;max-width:570px;max-height:92vh;overflow-y:auto;
+ box-shadow:0 0 35px rgba(53, 158, 227, 0.35);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.close{background:var(--light);color:var(--dark);padding:8px 14px}
+.modal-img{width:100%;height:210px;object-fit:cover;border-radius:17px;background:var(--light);border:2px solid var(--baby)}
+
+/* لوحة السلة الجانبية على اليمين */
+.basket-drawer-overlay{
+ position:fixed;inset:0;
+ background:rgba(9, 44, 71, 0.45);
+ backdrop-filter:blur(4px);
+ z-index:25;
+ display:flex;
+ justify-content:flex-end;
+ align-items:stretch;
+}
+.basket-drawer{
+ width:100%;
+ max-width:440px;
+ height:100vh;
+ overflow-y:auto;
+ background:rgba(255, 255, 255, 0.97);
+ backdrop-filter:blur(16px);
+ border-left:3px solid var(--blue);
+ box-shadow:-8px 0 36px rgba(22, 99, 155, 0.28);
+ padding:22px 18px;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ animation:slideFromRight .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes slideFromRight{
+ from{transform:translateX(100%);opacity:.65}
+ to{transform:translateX(0);opacity:1}
+}
+
+.whatsapp-send-btn{
+ width:100%;
+ margin-top:14px;
+ padding:14px 18px;
+ border-radius:16px;
+ background:var(--blue);
+ color:#ffffff;
+ font-weight:900;
+ font-size:16px;
+ border:2.5px solid var(--blue);
+ box-shadow:0 6px 18px rgba(53, 158, 227, 0.35), inset 0 0 0 1.5px #ffffff;
+}
+.whatsapp-send-btn:hover{
+ background:var(--dark);
+ border-color:var(--blue);
+ box-shadow:0 8px 22px rgba(22, 99, 155, 0.45), inset 0 0 0 1.5px #ffffff;
+}
+
+/* BLUR + LOADING OVERLAY FOR CHEF */
+.chef-loading-overlay{
+ position:fixed;
+ inset:0;
+ z-index:60;
+ background:rgba(184, 226, 252, 0.48);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.chef-loading-card{
+ background:rgba(255, 255, 255, 0.94);
+ border:2.5px solid var(--blue);
+ border-radius:26px;
+ padding:28px 24px;
+ max-width:390px;
+ width:100%;
+ text-align:center;
+ box-shadow:0 16px 40px rgba(22, 99, 155, 0.28);
+}
+.spinner-ring{
+ width:56px;
+ height:56px;
+ margin:0 auto 14px;
+ border-radius:50%;
+ border:5px solid var(--baby);
+ border-top-color:var(--blue);
+ animation:spinChef .85s linear infinite;
+}
+@keyframes spinChef{
+ to{transform:rotate(360deg)}
+}
+
+/* REVIEW STARS */
+.stars-row{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin:14px 0;
+}
+.star-btn{
+ width:44px;
+ height:44px;
+ padding:0;
+ border-radius:12px;
+ font-size:22px;
+ background:var(--light);
+ color:var(--dark);
+ border:2px solid var(--baby);
+}
+.star-btn.active{
+ background:var(--blue);
+ color:#fff;
+ border-color:var(--dark);
+}
+
+.detail-box{
+ margin-top:12px;
+ padding:12px 14px;
+ border-radius:14px;
+ background:linear-gradient(180deg, #f4faff 0%, #e7f4fd 100%);
+ border:1.5px solid var(--baby);
+}
+.detail-box b{display:block;color:var(--dark);margin-bottom:4px;font-size:14px}
+.detail-box span{font-size:13px;color:var(--text);line-height:1.6}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{
+ background:#ffffff;
+ color:var(--dark);
+ border:1.5px solid var(--baby);
+ padding:8px 12px;
+ font-size:12px;
+ border-radius:12px;
+}
+.chip:hover{
+ border-color:var(--blue);
+ background:#eef8ff;
+ color:var(--dark);
+}
+.chip.selected{
+ background:var(--blue);
+ color:#ffffff;
+ border-color:var(--dark);
+}
+.field{
+ width:100%;padding:12px;border:1.5px solid rgba(53, 158, 227, 0.25);border-radius:13px;
+ background:var(--pale);outline:0;margin:5px 0;
+}
+.qty{display:flex;align-items:center;gap:15px;background:var(--light);padding:5px;border-radius:14px}
+.qty button{padding:6px 14px}
+.qty span{font-weight:900}
+.basket-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;background:var(--pale);padding:13px;border-radius:15px;margin:8px 0;
+ border:1px solid var(--baby);
+}
+.total{background:var(--light);padding:15px;border-radius:15px;display:flex;justify-content:space-between;font-weight:900;font-size:18px;border:1.5px solid var(--baby)}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--dark);color:white;padding:13px 22px;border-radius:30px;
+ z-index:100;box-shadow:0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+@media(max-width:900px){
+ .menu-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+ .mode-stage{
+  grid-template-columns:1fr;
+  gap:18px;
+ }
+ .center-logo-wrap{order:-1}
+}
+@media(max-width:600px){
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+ .item-card{padding:9px}
+ .item-img-box{height:125px}
+ .item-card h3{font-size:14px}
+ .more-about-btn{padding:4px 7px;font-size:10px}
+ .bottom-add-btn{width:36px;height:36px;font-size:21px;margin-top:-11px}
+ .header-inner{justify-content:center}
+ .header-actions{justify-content:center}
+ .topbar{justify-content:center}
+ .panel{padding:16px}
+ .basket-drawer{max-width:100%}
+}
+@media(max-width:360px){.menu-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<section id="welcome" class="welcome">
+ <div class="panel">
+  <img src="l.jpeg" class="logo" alt="Sanfour" onerror="this.src='https://placehold.co/200x200/dff2fe/16639b?text=SANFOUR'">
+  <h2 class="brand">SANFOUR RESTO</h2>
+  <h1>أهلاً وسهلاً بكم في مطعم صنفور</h1>
+  <p>أطيب المأكولات وأحلى الأوقات ❤️</p>
+  <button class="big-btn" onclick="showPage('mode')">عرض المنيو</button>
+ </div>
+</section>
+
+<!-- MODE -->
+<section id="mode" class="page hidden">
+ <div class="container">
+  <div class="topbar panel">
+   <button class="secondary" onclick="showPage('welcome')">الرئيسية</button>
+   <h2>اختر طريقة الطلب</h2>
+   <span class="brand">SANFOUR RESTO</span>
+  </div>
+
+  <div class="mode-stage">
+   <div class="mode-card" id="card-dinein" onclick="triggerModePop('dinein', this)">
+    <div class="pop-ring"></div>
+    <div class="pop-ring-outer"></div>
+    <div class="mode-img-wrap">
+     <img id="dineinImg" src="dd.jpeg" alt="صالة المطعم" onerror="this.src='https://placehold.co/240x240/dff2fe/16639b?text=DINE-IN'">
+     <div class="baby-blur-overlay"></div>
+    </div>
+    <h2>صالة المطعم</h2>
+    <span class="brand">DINE-IN</span>
+   </div>
+
+   <div class="center-logo-wrap">
+    <div class="center-logo-ring" title="SANFOUR RESTO">
+     <img src="l.jpeg" alt="Sanfour Resto" onerror="this.src='https://placehold.co/200x200/dff2fe/16639b?text=SANFOUR'">
+    </div>
+   </div>
+
+   <div class="mode-card" id="card-delivery" onclick="triggerModePop('delivery', this)">
+    <div class="pop-ring"></div>
+    <div class="pop-ring-outer"></div>
+    <div class="mode-img-wrap">
+     <img id="deliveryImg" src="d.jpeg" alt="التوصيل" onerror="this.src='https://placehold.co/240x240/dff2fe/16639b?text=DELIVERY'">
+     <div class="baby-blur-overlay"></div>
+    </div>
+    <h2>توصيل للمنزل</h2>
+    <span class="brand">DELIVERY</span>
+   </div>
+  </div>
+
+  <div class="panel location">
+   <div><h3>موقع مطعم صنفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 11 صباحاً حتى 12 ليلاً</p></div>
+   <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank">افتح الخريطة</a>
+  </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-shell hidden">
+ <div class="menu-blur-orb orb-1"></div>
+ <div class="menu-blur-orb orb-2"></div>
+ <header>
+  <div class="header-inner">
+   <div style="display:flex;align-items:center;gap:10px">
+    <button class="secondary" onclick="showPage('mode')">رجوع</button>
+    <img src="l.jpeg" alt="Logo" style="width:45px;height:45px;object-fit:cover;border-radius:50%;border:2px solid var(--baby)" onerror="this.src='https://placehold.co/100x100/dff2fe/16639b?text=S'">
+    <div><b>مطعم صنفور</b><div class="brand">SANFOUR MENU</div></div>
+   </div>
+   <div class="header-actions">
+    <button class="secondary" onclick="toggleMode()" id="modeSwitch">توصيل للمنزل</button>
+    <button class="secondary" onclick="locationModal()">الموقع</button>
+    <button onclick="openBasket()">السلة <span id="count">0</span></button>
+   </div>
+  </div>
+ </header>
+ <div class="container" style="padding:20px 14px;position:relative;z-index:1">
+  <div class="panel">
+   <input id="search" class="search-box" placeholder="ابحث عن الصنف..." oninput="renderMenu()">
+   <div class="categories" id="categories"></div>
+  </div>
+  <div id="grid" class="menu-grid"></div>
+ </div>
+</section>
+
+<!-- ITEM MODAL (MORE ABOUT) -->
+<div id="itemModal" class="modal hidden">
+ <div class="modal-content">
+  <div class="modal-head"><h2 id="itemName"></h2><button class="close" onclick="closeModal('itemModal')">✕</button></div>
+  <img id="itemImage" class="modal-img" alt="">
+  <p id="itemEnglish" class="brand" style="margin:10px 0 4px"></p>
+  <p id="itemDesc" style="margin:0 0 8px"></p>
+
+  <div class="detail-box">
+   <b>المكوّنات الأساسية للصنف:</b>
+   <span id="itemBaseInfo"></span>
+  </div>
+
+  <h3 style="margin:14px 0 4px">شيل - إزالة مكونات</h3>
+  <div id="removeOptions" class="chips"></div>
+  <h3 style="margin:10px 0 4px">حط - إضافة مكونات (بطاطا، فرنجة، مايونيز...)</h3>
+  <div id="addOptions" class="chips"></div>
+  <input id="customNote" class="field" placeholder="ملاحظات خاصة (شيل خل، حط بطاطا، حط فرنجة، مايونيز...)">
+  <div class="modal-head" style="margin-top:17px">
+   <div class="qty">
+    <button onclick="changeQty(-1)">−</button>
+    <span id="qty">1</span>
+    <button onclick="changeQty(1)">+</button>
+   </div>
+   <b class="price" id="itemPrice"></b>
+  </div>
+  <button style="width:100%;margin-top:18px" onclick="addToCart()">إضافة إلى السلة</button>
+ </div>
+</div>
+
+<!-- BASKET SIDE DRAWER (RIGHT) -->
+<div id="basketModal" class="basket-drawer-overlay hidden" onclick="handleDrawerBackdrop(event)">
+ <div class="basket-drawer" onclick="event.stopPropagation()">
+  <div class="modal-head">
+   <h2>سلة الطلبات</h2>
+   <button class="close" onclick="closeModal('basketModal')">✕</button>
+  </div>
+
+  <div id="basketItems"></div>
+  <input id="extraNote" class="field" placeholder="ملاحظة إضافية للطلب">
+  <div class="total"><span>المجموع الكلي</span><span id="grandTotal">0</span></div>
+
+  <div id="dineFields">
+   <h3>بيانات الطاولة والاسم</h3>
+   <input id="dineCustomerName" class="field" placeholder="اسم الزبون">
+   <input id="table" class="field" placeholder="رقم الطاولة">
+   <input id="chefNotes" class="field" placeholder="ملاحظات للشيف">
+   <button type="button" class="whatsapp-send-btn" onclick="submitOrder()">Send to Chef</button>
+  </div>
+
+  <div id="deliveryFields" class="hidden">
+   <h3>بيانات التوصيل والاسم</h3>
+   <input id="customerName" class="field" placeholder="الاسم الكامل">
+   <input id="address" class="field" placeholder="عنوان التوصيل">
+   <button type="button" class="whatsapp-send-btn" onclick="submitOrder()">Send to WhatsApp</button>
+  </div>
+ </div>
+</div>
+
+<!-- CHEF BLUR + LOADING OVERLAY -->
+<div id="chefLoading" class="chef-loading-overlay hidden">
+ <div class="chef-loading-card">
+  <div class="spinner-ring"></div>
+  <h2 style="margin:0 0 6px">جاري الإرسال إلى الشيف...</h2>
+  <p id="chefLoadingSummary" style="margin:6px 0;font-weight:800;color:var(--dark)"></p>
+  <p id="chefLoadingTime" class="brand" style="margin:4px 0 0;font-size:18px"></p>
+ </div>
+</div>
+
+<!-- REVIEW MENU MODAL -->
+<div id="reviewModal" class="modal hidden">
+ <div class="modal-content" style="text-align:center">
+  <div class="modal-head">
+   <h2>Review Menu - تقييم المنيو</h2>
+   <button class="close" onclick="closeModal('reviewModal')">✕</button>
+  </div>
+  <p id="reviewOrderInfo" style="margin:10px 0 4px;font-weight:700;color:var(--dark)"></p>
+  <div class="stars-row" id="starsRow">
+   <button type="button" class="star-btn" onclick="setRating(1)">★</button>
+   <button type="button" class="star-btn" onclick="setRating(2)">★</button>
+   <button type="button" class="star-btn" onclick="setRating(3)">★</button>
+   <button type="button" class="star-btn" onclick="setRating(4)">★</button>
+   <button type="button" class="star-btn" onclick="setRating(5)">★</button>
+  </div>
+  <textarea id="reviewNote" class="field" rows="3" placeholder="اكتب رأيك بالمنيو أو الأكل..."></textarea>
+  <button type="button" style="width:100%;margin-top:10px" onclick="submitReview()">إرسال التقييم</button>
+ </div>
+</div>
+
+<!-- LOCATION -->
+<div id="locationModal" class="modal hidden">
+ <div class="modal-content" style="text-align:center">
+  <button class="close" onclick="closeModal('locationModal')">✕</button>
+  <img src="l.jpeg" class="logo" alt="Logo" onerror="this.src='https://placehold.co/200x200/dff2fe/16639b?text=SANFOUR'">
+  <h2>موقع مطعم صنفور</h2>
+  <p>الشارع العام - مقابل الساحة الرئيسية</p>
+  <p>يومياً من 11 صباحاً حتى 12 ليلاً</p>
+  <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank">فتح الخريطة</a>
+ </div>
+</div>
+
+<!-- CONFIRMATION -->
+<div id="confirmModal" class="modal hidden">
+ <div class="modal-content">
+  <h2>تم تجهيز الطلب وإرسال رسالة واتساب</h2>
+  <div id="receipt"></div>
+  <a id="waDirectLink" class="whatsapp-send-btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer">Send to WhatsApp</a>
+  <button style="width:100%;margin-top:12px" onclick="finishDeliveryConfirm()">حسناً</button>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const SANFOUR_WHATSAPP = '96171020607';
+const PREP_MINUTES_PER_ITEM = 14;
+
+const MENU_ITEMS = [
+{id:'s1',cat:'sandwiches',ar:'فاهيتا',en:'Fajita',price:600,img:'images/fajita.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص فاهيتا',full:'جاج فاهيتا + فليفلة + بصل + بطاطا + فرنجة + خس + شيل خل + صوص فاهيتا + خبز'},
+{id:'s2',cat:'sandwiches',ar:'مكسيكانا',en:'Mexicana',price:600,img:'images/mexicana.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص حر',full:'جاج مكسيكانا + ذرة + فاصوليا + بطاطا + فرنجة + خس + شيل خل + صوص حر + خبز'},
+{id:'s3',cat:'sandwiches',ar:'فرانسيسكو',en:'Francesco',price:500,img:'images/francesco.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص بلانش',full:'جاج + شامبينيون + صوص بلانش + جبنة + بطاطا + فرنجة + خس + شيل خل + خبز'},
+{id:'s4',cat:'sandwiches',ar:'تشيكن ساب',en:'Chicken Sub',price:500,img:'images/chicken-sub.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'جاج + خس + بندورة + خيار مكبّس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s5',cat:'sandwiches',ar:'سجق',en:'Sajouq',price:500,img:'images/sajouq.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص',full:'سجق / سوسيس + بندورة + بطاطا + فرنجة + خس + شيل خل + خبز'},
+{id:'s6',cat:'sandwiches',ar:'مقانق',en:'Makanek',price:500,img:'images/makanek.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص',full:'مقانق / سوسيس صغار + بندورة + بطاطا + فرنجة + خس + شيل خل + خبز'},
+{id:'s7',cat:'sandwiches',ar:'تشيكن تندرز',en:'Chicken Tenders',price:500,img:'images/chicken-tenders.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'تندرز + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s8',cat:'sandwiches',ar:'كرسبي',en:'Crispy',price:500,img:'images/crispy.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'كرسبي + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s9',cat:'sandwiches',ar:'كرسبي مع جبنة',en:'Crispy with Cheese',price:550,img:'images/crispy-cheese.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'كرسبي + جبنة موزاريلا + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s10',cat:'sandwiches',ar:'طاووق',en:'Tawouk',price:500,img:'images/tawouk.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + ثوم',full:'طاووق + ثوم + بطاطا + فرنجة + خس + شيل خل + خبز'},
+{id:'s11',cat:'sandwiches',ar:'كراب',en:'Crab',price:500,img:'images/crab.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'كراب + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s12',cat:'sandwiches',ar:'كراب وقريدس',en:'Crab & Shrimp',price:700,img:'images/crab-shrimp.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص كوكتيل',full:'كراب + قريدس + خس + بطاطا + فرنجة + شيل خل + صوص كوكتيل + خبز'},
+{id:'s13',cat:'sandwiches',ar:'قريدس بانيه',en:'Shrimp Pane',price:600,img:'images/shrimp-pane.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص تارتار',full:'قريدس بانيه + خس + بطاطا + فرنجة + شيل خل + صوص تارتار + خبز'},
+{id:'s14',cat:'sandwiches',ar:'قريدس',en:'Shrimp',price:600,img:'images/shrimp.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + ثوم',full:'قريدس + خس + بطاطا + فرنجة + شيل خل + ثوم + خبز'},
+{id:'s15',cat:'sandwiches',ar:'تشاينيز',en:'Chinese',price:600,img:'images/chinese.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص صويا',full:'جاج صيني + خضرا + بطاطا + فرنجة + خس + شيل خل + صوص صويا + خبز'},
+{id:'s16',cat:'sandwiches',ar:'روستو',en:'Rosto',price:600,img:'images/rosto.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص',full:'روستو + شامبينيون + جبنة + بطاطا + فرنجة + خس + شيل خل + صوص + خبز'},
+{id:'s17',cat:'sandwiches',ar:'فيلادلفيا',en:'Philadelphia',price:600,img:'images/philadelphia.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + صوص',full:'لحمة + فليفلة + بصل + جبنة + بطاطا + فرنجة + خس + شيل خل + صوص + خبز'},
+{id:'s18',cat:'sandwiches',ar:'كوردن بلو',en:'Cordon Bleu',price:600,img:'images/cordon-bleu.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'كوردن بلو + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s19',cat:'sandwiches',ar:'اسكالوب',en:'Escalope',price:500,img:'images/escalope.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'اسكالوب + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s20',cat:'sandwiches',ar:'اسكالوب مع جبنة',en:'Escalope with Cheese',price:550,img:'images/escalope-cheese.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + مايونيز',full:'اسكالوب + جبنة + خس + بطاطا + فرنجة + شيل خل + مايونيز + خبز'},
+{id:'s21',cat:'sandwiches',ar:'شاورما دجاج',en:'Chicken Shawarma',price:500,img:'images/chicken-shawarma.jpg',desc:'خبز + حشوة + بطاطا + فرنجة + خس + شيل خل + ثوم',full:'شاورما جاج + ثوم + بطاطا + فرنجة + خس + شيل خل + خبز'},
+{id:'b1',cat:'burgers',ar:'بيف برغر',en:'Beef Burger',price:350,img:'images/beef-burger.jpg',desc:'برغر لحم بقري مع خس، بندورة، وصوص',full:'برغر لحم بقري + خس + بندورة + صوص'},
+{id:'b2',cat:'burgers',ar:'بيف تشيز برغر',en:'Beef Cheese Burger',price:400,img:'images/beef-cheese-burger.jpg',desc:'برغر لحم بقري مع جبنة',full:'برغر لحم بقري + جبنة + خس + بندورة + صوص'},
+{id:'b3',cat:'burgers',ar:'تشيكن برغر',en:'Chicken Burger',price:350,img:'images/chicken-burger.jpg',desc:'برغر دجاج مع خس، مخلل، ومايونيز',full:'برغر دجاج + خس + مخلل + مايونيز'},
+{id:'b4',cat:'burgers',ar:'تشيكن تشيز برغر',en:'Chicken Cheese Burger',price:400,img:'images/chicken-cheese-burger.jpg',desc:'برغر دجاج مع جبنة',full:'برغر دجاج + جبنة + خس + مخلل + مايونيز'},
+{id:'b5',cat:'burgers',ar:'أمريكان برغر',en:'American Burger',price:350,img:'images/american-burger.jpg',desc:'برغر أمريكي مع صوص خاص',full:'برغر أمريكي + صوص خاص'},
+{id:'b6',cat:'burgers',ar:'زنغر',en:'Zinger',price:500,img:'images/zinger.jpg',desc:'زنغر مقرمش مع خس وجبنة',full:'زنغر مقرمش + خس + جبنة + صوص'},
+{id:'b7',cat:'burgers',ar:'دبل بيف برغر',en:'Double Beef Burger',price:500,img:'images/double-beef.jpg',desc:'طبقتان من برغر اللحم البقري',full:'دبل بيف برغر + خس + بندورة + صوص'},
+{id:'b8',cat:'burgers',ar:'دبل بيف تشيز برغر',en:'Double Beef Cheese Burger',price:550,img:'images/double-beef-cheese.jpg',desc:'طبقتان لحم بقري مع جبنة',full:'دبل بيف برغر + جبنة + خس + بندورة + صوص'},
+{id:'b9',cat:'burgers',ar:'دبل تشيكن برغر',en:'Double Chicken Burger',price:500,img:'images/double-chicken.jpg',desc:'طبقتان من برغر الدجاج',full:'دبل تشيكن برغر + خس + مخلل + مايونيز'},
+{id:'b10',cat:'burgers',ar:'دبل تشيكن تشيز برغر',en:'Double Chicken Cheese Burger',price:550,img:'images/double-chicken-cheese.jpg',desc:'طبقتان دجاج مع جبنة',full:'دبل تشيكن برغر + جبنة + خس + مخلل + مايونيز'},
+{id:'a1',cat:'addons',ar:'موزاريلا باتي',en:'Mozzarella Patty',price:150,img:'images/mozzarella-patty.jpg',desc:'موزاريلا باتي مقرمشة',full:'موزاريلا باتي مقرمشة'},
+{id:'p1',cat:'plates',ar:'وجبة اسكالوب',en:'Escalope Meal',price:1000,img:'images/escalope-meal.jpg',desc:'صحن: 2 pcs اسكالوب + بطاطا + فرنجة + سلطة + كاتشب + خبز',full:'2 pcs اسكالوب + بطاطا + فرنجة + سلطة + كاتشب + خبز'},
+{id:'p2',cat:'plates',ar:'وجبة كرسبي',en:'Crispy Meal',price:1000,img:'images/crispy-meal.jpg',desc:'صحن: 6 pcs كرسبي + بطاطا + فرنجة + سلطة + كاتشب + خبز',full:'6 pcs كرسبي + بطاطا + فرنجة + سلطة + كاتشب + خبز'},
+{id:'p3',cat:'plates',ar:'وجبة كوردن بلو',en:'Cordon Bleu Meal',price:1200,img:'images/cordon-bleu-meal.jpg',desc:'صحن: 2 pcs كوردن بلو + بطاطا + فرنجة + سلطة + صوص + خبز',full:'2 pcs كوردن بلو + بطاطا + فرنجة + سلطة + صوص + خبز'},
+{id:'p4',cat:'plates',ar:'وجبة قريدس بانيه',en:'Shrimp Pane Meal',price:1000,img:'images/shrimp-meal.jpg',desc:'صحن: 12 pcs قريدس بانيه + بطاطا + فرنجة + سلطة + تارتار + خبز',full:'12 pcs قريدس بانيه + بطاطا + فرنجة + سلطة + صوص تارتار + خبز'},
+{id:'p5',cat:'plates',ar:'وجبة كريسبي',en:'Crispy Special Meal',price:1400,img:'images/crispy-special-meal.jpg',desc:'صحن: 6 pcs كريسبي + ويدجز/بطاطا + فرنجة + 4 شيدر هالبينو + سلطة + صوص',full:'6 pcs كريسبي + ويدجز / بطاطا + فرنجة + 4 pcs شيدر هالبينو + سلطة + صوص'},
+{id:'p6',cat:'plates',ar:'وجبة تندرز',en:'Tenders Meal',price:1300,img:'images/tenders-meal.jpg',desc:'صحن: 7 pcs تندرز + بطاطا + فرنجة + 4 تشيز بولز + سلطة + صوص',full:'7 pcs تندرز + بطاطا + فرنجة + 4 pcs تشيز بولز + سلطة + صوص'},
+{id:'p7',cat:'plates',ar:'تشيكن لوديد فرايز',en:'Chicken Loaded Fries',price:700,img:'images/loaded-fries.jpg',desc:'بطاطا + فرنجة + 3 pcs جاج مقطع فوقها + شيدر سايحة + ديب',full:'بطاطا + فرنجة + 3 pcs جاج مقطع فوقها + جبنة شيدر سايحة + ديب'},
+{id:'pt1',cat:'potato',ar:'سندويشة بطاطا',en:'Potato Sandwich',price:300,img:'images/potato-sandwich.jpg',desc:'بطاطا مع كبيس، ثوم، وكاتشب',full:'بطاطا + كبيس + ثوم + كاتشب'},
+{id:'pt2',cat:'potato',ar:'علبة بطاطا صغيرة',en:'Small Fries',price:200,img:'images/small-fries.jpg',desc:'علبة بطاطا صغيرة',full:'علبة بطاطا صغيرة'},
+{id:'pt3',cat:'potato',ar:'صحن بطاطا',en:'Large Fries',price:300,img:'images/large-fries.jpg',desc:'صحن بطاطا',full:'صحن بطاطا'},
+{id:'pt4',cat:'potato',ar:'بطاطا ويدجز',en:'Wedges',price:350,img:'images/wedges.jpg',desc:'بطاطا ويدجز',full:'بطاطا ويدجز'},
+{id:'pt5',cat:'potato',ar:'كرلي فريز',en:'Curly Fries',price:400,img:'images/curly-fries.jpg',desc:'كرلي فريز',full:'كرلي فريز'},
+{id:'d1',cat:'drinks',ar:'بيبسي',en:'Pepsi',price:100,img:'images/pepsi.jpg',desc:'بيبسي بارد',full:'بيبسي بارد'},
+{id:'d2',cat:'drinks',ar:'ميرندا',en:'Miranda',price:100,img:'images/miranda.jpg',desc:'ميرندا بارد',full:'ميرندا بارد'},
+{id:'d3',cat:'drinks',ar:'سفن أب',en:'7up',price:100,img:'images/7up.jpg',desc:'سفن أب بارد',full:'سفن أب بارد'},
+{id:'d4',cat:'drinks',ar:'مياه',en:'Water',price:30,img:'images/water.jpg',desc:'مياه',full:'مياه معدنية'}
+];
+
+const categories=[
+ ['all','الكل'],['sandwiches','سندويشات'],['burgers','برغر'],
+ ['plates','وجبات'],['potato','بطاطا'],['addons','إضافات'],['drinks','مشروبات']
+];
+const REMOVE=['شيل خل','شيل بطاطا','شيل فرنجة','شيل ثوم','شيل خس','شيل بندورة','شيل مايونيز','شيل حر','شيل جبنة','شيل صوص'];
+const ADD=['حط بطاطا','حط فرنجة','حط مايونيز','حط ثوم','حط جبنة','حط صوص','حط صوص حر','حط كاتشب'];
+
+let currentMode='dinein', currentCategory='all';
+let selectedItem=null, modalQty=1, cart=[];
+let removed=[], added=[], selectedRating=0;
+let isPopAnimating=false, chefTimer=null, pendingReviewText='';
+
+function resetModeCards(){
+ const dineImg=document.getElementById('dineinImg');
+ const delivImg=document.getElementById('deliveryImg');
+ if(dineImg){
+  dineImg.src='dd.jpeg';
+  dineImg.classList.remove('img-swap');
+ }
+ if(delivImg){
+  delivImg.src='d.jpeg';
+  delivImg.classList.remove('img-swap');
+ }
+ document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('is-popping','blur-cleared'));
+}
+
+function showPage(id){
+ ['welcome','mode','menu'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='mode')resetModeCards();
+ window.scrollTo(0,0);
+}
+
+function triggerModePop(mode, el){
+ if(isPopAnimating)return;
+ isPopAnimating=true;
+ el.classList.remove('is-popping','blur-cleared');
+ void el.offsetWidth;
+ el.classList.add('is-popping');
+
+ const targetImg=mode==='dinein'?document.getElementById('dineinImg'):document.getElementById('deliveryImg');
+ const nextSrc=mode==='dinein'?'s.jpeg':'s1.jpeg';
+ const fallbackLabel=mode==='dinein'?'S.JPEG':'S1.JPEG';
+
+ setTimeout(()=>{
+  if(!targetImg)return;
+  targetImg.classList.add('img-swap');
+  setTimeout(()=>{
+   targetImg.src=nextSrc;
+   targetImg.onerror=function(){this.src='https://placehold.co/240x240/dff2fe/16639b?text='+fallbackLabel};
+   setTimeout(()=>{
+    el.classList.add('blur-cleared');
+   }, 140);
+  }, 160);
+ }, 240);
+
+ setTimeout(()=>{
+  el.classList.remove('is-popping','blur-cleared');
+  isPopAnimating=false;
+  enterMode(mode);
+ }, 920);
+}
+
+function enterMode(mode){currentMode=mode;updateMode();showPage('menu');renderMenu()}
+function toggleMode(){currentMode=currentMode==='dinein'?'delivery':'dinein';updateMode();toast('تم تغيير طريقة الطلب')}
+function updateMode(){
+ const isDine=currentMode==='dinein';
+ document.getElementById('modeSwitch').textContent=isDine?'توصيل للمنزل':'صالة المطعم';
+ document.getElementById('dineFields').classList.toggle('hidden',!isDine);
+ document.getElementById('deliveryFields').classList.toggle('hidden',isDine);
+}
+function buildCategories(){
+ document.getElementById('categories').innerHTML=categories.map(([id,name])=>
+ `<button class="cat-btn ${id===currentCategory?'active':''}" onclick="selectCategory('${id}')">${name}</button>`
+ ).join('');
+}
+function selectCategory(cat){currentCategory=cat;buildCategories();renderMenu()}
+function renderMenu(){
+ const term=document.getElementById('search').value.trim().toLowerCase();
+ const list=MENU_ITEMS.filter(x=>
+ (currentCategory==='all'||x.cat===currentCategory)&&
+ (!term||(x.ar+' '+x.en+' '+x.desc+' '+(x.full||'')).toLowerCase().includes(term))
+ );
+ document.getElementById('grid').innerHTML=list.length?list.map(x=>`
+ <div class="item-wrapper">
+  <article class="item-card">
+   <div class="item-img-box">
+    <img src="${x.img}" alt="${x.ar}" loading="lazy" onerror="this.src='https://placehold.co/320x220/dff2fe/16639b?text=${encodeURIComponent(x.en)}'">
+   </div>
+   <h3>${x.ar}</h3><div class="brand">${x.en}</div>
+   <p>${x.desc}</p>
+   <div class="card-footer">
+    <span class="price">${x.price}</span>
+    <button type="button" class="more-about-btn" onclick="openItem(event,'${x.id}')">More About</button>
+   </div>
+  </article>
+  <button type="button" class="bottom-add-btn" title="إضافة سريعة" aria-label="إضافة ${x.ar}" onclick="quickAdd(event,'${x.id}')">+</button>
+ </div>`).join(''):'<div class="panel">لا توجد نتائج مطابقة</div>';
+}
+function quickAdd(e, id){
+ e.stopPropagation();
+ const found=MENU_ITEMS.find(x=>x.id===id);
+ if(!found)return;
+ cart.push({id:Date.now()+Math.random(),item:found,qty:1,mods:[]});
+ updateCount();
+ toast(`تمت إضافة ${found.ar} إلى السلة`);
+}
+function openItem(e, id){
+ if(e)e.stopPropagation();
+ selectedItem=MENU_ITEMS.find(x=>x.id===id);
+ if(!selectedItem)return;
+ modalQty=1;removed=[];added=[];
+ document.getElementById('itemName').textContent=selectedItem.ar;
+ document.getElementById('itemEnglish').textContent=selectedItem.en;
+ document.getElementById('itemDesc').textContent=selectedItem.desc;
+ document.getElementById('itemBaseInfo').textContent=selectedItem.full||selectedItem.desc;
+ const imgEl=document.getElementById('itemImage');
+ imgEl.onerror=function(){this.src='https://placehold.co/500x300/dff2fe/16639b?text='+encodeURIComponent(selectedItem.en)};
+ imgEl.src=selectedItem.img;
+ imgEl.alt=selectedItem.ar;
+ document.getElementById('itemPrice').textContent=selectedItem.price;
+ document.getElementById('qty').textContent=1;
+ document.getElementById('customNote').value='';
+ renderChips();
+ document.getElementById('itemModal').classList.remove('hidden');
+}
+function renderChips(){
+ document.getElementById('removeOptions').innerHTML=REMOVE.map(x=>
+ `<button type="button" class="chip ${removed.includes(x)?'selected':''}" onclick="toggleOption('remove','${x}')">${x}</button>`).join('');
+ document.getElementById('addOptions').innerHTML=ADD.map(x=>
+ `<button type="button" class="chip ${added.includes(x)?'selected':''}" onclick="toggleOption('add','${x}')">${x}</button>`).join('');
+}
+function toggleOption(type,value){
+ let arr=type==='remove'?removed:added;
+ const index=arr.indexOf(value);
+ if(index>-1)arr.splice(index,1);else arr.push(value);
+ renderChips();
+}
+function changeQty(delta){
+ modalQty=Math.max(1,modalQty+delta);
+ document.getElementById('qty').textContent=modalQty;
+ document.getElementById('itemPrice').textContent=selectedItem.price*modalQty;
+}
+function addToCart(){
+ const note=document.getElementById('customNote').value.trim();
+ const mods=[...removed,...added];
+ if(note)mods.push(note);
+ cart.push({id:Date.now()+Math.random(),item:selectedItem,qty:modalQty,mods});
+ updateCount();closeModal('itemModal');toast('تمت إضافة الصنف إلى السلة');
+}
+function getTotalQty(){
+ return cart.reduce((s,x)=>s+x.qty,0);
+}
+function getPrepMinutes(){
+ return getTotalQty()*PREP_MINUTES_PER_ITEM;
+}
+function updateCount(){
+ document.getElementById('count').textContent=getTotalQty();
+}
+function openBasket(){updateMode();renderBasket();document.getElementById('basketModal').classList.remove('hidden')}
+function handleDrawerBackdrop(e){
+ if(e.target===document.getElementById('basketModal')){
+  closeModal('basketModal');
+ }
+}
+function renderBasket(){
+ const box=document.getElementById('basketItems');
+ if(!cart.length){
+ box.innerHTML='<div class="panel" style="text-align:center">السلة فارغة حالياً</div>';
+ document.getElementById('grandTotal').textContent='0';return;
+ }
+ box.innerHTML=cart.map((x,i)=>`
+ <div class="basket-row">
+  <div style="flex:1">
+   <b>${x.item.ar}</b><br>
+   <small>السعر: ${x.item.price} × ${x.qty}</small>
+   <div>${x.mods.join('، ')}</div>
+   <div class="qty" style="margin-top:8px;width:max-content">
+    <button onclick="cartQty(${i},-1)">−</button>
+    <span>${x.qty}</span>
+    <button onclick="cartQty(${i},1)">+</button>
+   </div>
+  </div>
+  <div style="text-align:center">
+   <b class="price">${x.item.price*x.qty}</b><br>
+   <button class="secondary" onclick="removeCart(${i})">حذف</button>
+  </div>
+ </div>`).join('');
+ document.getElementById('grandTotal').textContent=cart.reduce((s,x)=>s+x.item.price*x.qty,0);
+}
+function cartQty(i,d){
+ cart[i].qty+=d;
+ if(cart[i].qty<=0)cart.splice(i,1);
+ updateCount();renderBasket();
+}
+function removeCart(i){cart.splice(i,1);updateCount();renderBasket()}
+
+function setRating(val){
+ selectedRating=val;
+ document.querySelectorAll('#starsRow .star-btn').forEach((btn,idx)=>{
+  btn.classList.toggle('active', idx < val);
+ });
+}
+
+function openReviewModal(summaryText){
+ setRating(0);
+ document.getElementById('reviewNote').value='';
+ document.getElementById('reviewOrderInfo').textContent=summaryText;
+ document.getElementById('reviewModal').classList.remove('hidden');
+}
+
+function finishDeliveryConfirm(){
+ closeModal('confirmModal');
+ if(pendingReviewText){
+  const info=pendingReviewText;
+  pendingReviewText='';
+  openReviewModal(info);
+ }
+}
+
+function submitReview(){
+ const note=document.getElementById('reviewNote').value.trim();
+ if(!selectedRating && !note){
+  toast('اختر تقييماً أو اكتب ملاحظتك');
+  return;
+ }
+ closeModal('reviewModal');
+ toast(`شكراً لتقييمك (${selectedRating || 5}★) على منيو صنفور!`);
+}
+
+function submitOrder(){
+ if(!cart.length){toast('السلة فارغة');return}
+ let details=[];
+ if(currentMode==='dinein'){
+  const dineName=document.getElementById('dineCustomerName').value.trim();
+  const table=document.getElementById('table').value.trim();
+  if(!dineName){toast('يرجى إدخال اسم الزبون');return}
+  if(!table){toast('يرجى إدخال رقم الطاولة');return}
+  details.push('الاسم: '+dineName,'الطاولة: '+table);
+  const notes=document.getElementById('chefNotes').value.trim();
+  if(notes)details.push('ملاحظات الشيف: '+notes);
+ }else{
+  const name=document.getElementById('customerName').value.trim();
+  const address=document.getElementById('address').value.trim();
+  if(!name){toast('أدخل الاسم');return}
+  if(!address){toast('أدخل عنوان التوصيل');return}
+  details.push('الاسم: '+name,'العنوان: '+address);
+ }
+ const extra=document.getElementById('extraNote').value.trim();
+ if(extra)details.push('ملاحظة: '+extra);
+
+ const totalQty=getTotalQty();
+ const prepMins=getPrepMinutes();
+ const total=cart.reduce((s,x)=>s+x.item.price*x.qty,0);
+ const rows=cart.map(x=>`${x.item.ar} × ${x.qty} = ${x.item.price*x.qty}${x.mods.length?' ('+x.mods.join('، ')+')':''}`);
+ const timeLine=`وقت التحضير المقدر: ${prepMins} دقيقة (${totalQty} × 14 د)`;
+
+ if(currentMode==='dinein'){
+  closeModal('basketModal');
+  const loadingEl=document.getElementById('chefLoading');
+  document.getElementById('chefLoadingSummary').textContent=`${totalQty} طلب (${rows.map(r=>r.split(' = ')[0]).join('، ')})`;
+  document.getElementById('chefLoadingTime').textContent=`الوقت المقدر: ${prepMins} دقيقة (${totalQty} × 14 د)`;
+  loadingEl.classList.remove('hidden');
+
+  cart=[];updateCount();
+  document.getElementById('extraNote').value='';
+
+  clearTimeout(chefTimer);
+  chefTimer=setTimeout(()=>{
+   loadingEl.classList.add('hidden');
+   openReviewModal(`تم إرسال طلبك للشيف • الوقت: ${prepMins} دقيقة • المجموع: ${total}`);
+  }, 1800);
+  return;
+ }
+
+ const msgLines=[
+  'مطعم صنفور - SANFOUR RESTO',
+  'نوع الطلب: توصيل للمنزل',
+  ...details,
+  '--- الطلبات ---',
+  ...rows,
+  timeLine,
+  'المجموع الكلي: '+total
+ ];
+ const waUrl=`https://wa.me/${SANFOUR_WHATSAPP}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+
+ const receipt=document.getElementById('receipt');
+ receipt.innerHTML='';
+ const heading=document.createElement('h3');
+ heading.textContent='طلب توصيل';
+ receipt.appendChild(heading);
+ [...details,...rows,timeLine,'المجموع الكلي: '+total].forEach(line=>{
+  const p=document.createElement('p');p.textContent=line;receipt.appendChild(p);
+ });
+ document.getElementById('waDirectLink').href=waUrl;
+ pendingReviewText=`الوقت المقدر: ${prepMins} دقيقة (${totalQty} × 14 د) • المجموع: ${total}`;
+
+ closeModal('basketModal');
+ document.getElementById('confirmModal').classList.remove('hidden');
+ window.open(waUrl,'_blank','noopener,noreferrer');
+
+ cart=[];updateCount();
+ document.getElementById('extraNote').value='';
+}
+function locationModal(){document.getElementById('locationModal').classList.remove('hidden')}
+function closeModal(id){document.getElementById(id).classList.add('hidden')}
+let toastTimer;
+function toast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;el.classList.remove('hidden');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.add('hidden'),2500);
+}
+buildCategories();renderMenu();updateMode();
+</script>
+</body>
+</html>
